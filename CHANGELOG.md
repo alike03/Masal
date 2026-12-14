@@ -6,6 +6,8 @@ The release pipeline publishes each version's section as its GitHub release note
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-14
+
 ### Changed
 - As the home screen, Masal comes to the front when the TV goes to standby or switches to another HDMI input, so switching back shows Home instead of the app that was open. Uses the same one-time ADB permission as the restart after a crash.
 
@@ -113,7 +115,8 @@ The release pipeline publishes each version's section as its GitHub release note
 ### Added
 - First release: Home with Plex rows, IPTV live TV and pinned apps, Plex player, setup page on the phone, signed releases on GitHub.
 
-[Unreleased]: https://github.com/alike03/Masal/compare/v1.5.3...HEAD
+[Unreleased]: https://github.com/alike03/Masal/compare/v1.5.4...HEAD
+[1.5.4]: https://github.com/alike03/Masal/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/alike03/Masal/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/alike03/Masal/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/alike03/Masal/compare/v1.5.0...v1.5.1
