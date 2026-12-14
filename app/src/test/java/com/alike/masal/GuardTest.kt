@@ -93,5 +93,33 @@ class GuardTest {
     }
 
     @Test
+    fun standbyBringsHomeScreenToTheFront() {
+        homeScreen(app.packageName)
+        assertTrue(returnHomeOnStandby(app))
+        val started = nextStart()
+        assertEquals(ComponentName(app, MainActivity::class.java), started?.component)
+        assertTrue(started!!.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+        // No Home category: the start must not count as a Home key press.
+        assertFalse(started.hasCategory(Intent.CATEGORY_HOME))
+        // Not limited like the restart: every standby does it.
+        repeat(GuardPolicy.MAX_RESTARTS + 1) { assertTrue(returnHomeOnStandby(app)); nextStart() }
+    }
+
+    @Test
+    fun standbyLeavesOtherAppsAsNormalApp() {
+        homeScreen("com.example.launcher")
+        assertFalse(returnHomeOnStandby(app))
+        assertNull(nextStart())
+    }
+
+    @Test
+    fun standbyNeedsOverlayPermission() {
+        homeScreen(app.packageName)
+        ShadowSettings.setCanDrawOverlays(false)
+        assertFalse(returnHomeOnStandby(app))
+        assertNull(nextStart())
+    }
+
+    @Test
     fun appProcessIsNotTheGuard() = assertFalse(isGuardProcess())
 }

@@ -72,6 +72,15 @@ Start screen: what to watch next, live TV and the pinned apps, in Plex's layout.
 - Standby (screen off): Masal closes all open pages and goes to Home's first row, first card,
   so the TV wakes up on the start of Home with the side menu closed. Started on a sleeping TV
   (after an install), Home takes focus once the screen is on, not the side menu.
+- Standby also brings Masal to the front when another app or Masal's own player is open, so the
+  TV wakes up on Home, never in the app that was open before. The Plex player reports its
+  position as on any stop and closes. This includes switching the TV to another HDMI input: the
+  device goes to standby by itself about a second after it loses the input (HDMI-CEC), and
+  switching back wakes it. Exception: within a few seconds of the device switching the TV to
+  itself (CEC "one touch play", e.g. right after waking it), the device ignores the input change
+  and stays awake, so nothing happens. Only as the default home screen and with "display over
+  other apps" granted, like the restart after a crash; not limited in number. Logged under tag
+  `MasalGuard` when the permission is missing.
 - Back from a page or the player, Home returns to the card it left; an earlier "back to the
   top" from the side menu is not repeated.
 - It starts with the device, often before the network is up: when a network becomes available,
@@ -118,6 +127,9 @@ Start screen: what to watch next, live TV and the pinned apps, in Plex's layout.
 - Home key on the TV tab or a title page: Home tab, first focus restored, pages closed.
 - With Masal as default home screen: Back in the menu on Home goes to the first app; as a normal
   app it leaves.
+- As default home screen, open another app, switch the TV to another HDMI input, wait 3 s and
+  switch back: Masal's Home, first row, first card. Same from the Plex player (Continue
+  Watching has the position). As a normal app: the other app is still there.
 - Start the device with the network cable out, plug it in: channels and Plex rows appear.
 - Restart: with Masal on screen, crash only the app process (`adb shell 'am crash $(pidof
   com.alike.masal)'`; the shell may not `kill` app processes, and `am crash` with the package

@@ -45,6 +45,28 @@ fun isDefaultHome(context: Context): Boolean = context.packageManager.resolveAct
     Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY,
 )?.activityInfo?.packageName == context.packageName
 
+/**
+ * Standby, which includes the TV switching to another input (the device sleeps about a second after it
+ * loses the HDMI input): as the home screen, Masal comes to the front over any other app or its own
+ * player, so the device wakes up on Home (home.md). Like the restart after a crash, Android allows the
+ * start from the background only with "display over other apps". Returns whether Masal was started.
+ */
+fun returnHomeOnStandby(context: Context): Boolean {
+    if (!isDefaultHome(context)) return false
+    if (!android.provider.Settings.canDrawOverlays(context)) {
+        Log.i(TAG, "standby: Masal not brought to the front: \"display over other apps\" is not granted")
+        return false
+    }
+    return try {
+        // singleTask: brings the running Home forward and closes the player above it in its task.
+        context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "standby: bringing Masal to the front failed: ${e.javaClass.simpleName}")
+        false
+    }
+}
+
 /** True in the guard's own process, where the app's data layer is not set up. */
 fun isGuardProcess(): Boolean = currentProcessName().endsWith(":guard")
 

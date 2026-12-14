@@ -80,7 +80,7 @@ On the Shield the system's recommendations service then crashes repeatedly, sinc
 adb shell pm disable-user --user 0 com.google.android.tvrecommendations
 ```
 
-So that Masal comes back by itself when it crashes on screen, allow it to start from the background ("display over other apps"; Masal draws nothing over other apps). Android TV has no screen for this, so it is granted over ADB once; it stays through updates:
+So that Masal comes back by itself when it crashes on screen, and comes to the front on standby (also when the TV switches to another input) instead of the app that was open, allow it to start from the background ("display over other apps"; Masal draws nothing over other apps). Android TV has no screen for this, so it is granted over ADB once; it stays through updates:
 
 ```sh
 adb shell appops set com.alike.masal SYSTEM_ALERT_WINDOW allow

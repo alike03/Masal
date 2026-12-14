@@ -142,10 +142,16 @@ class MainActivity : ComponentActivity() {
     private var homePresses by mutableIntStateOf(0)
     /** Back in the side menu on Home while Masal is the home screen: Home goes back to its top. */
     private var homeTop by mutableIntStateOf(0)
-    /** Counts standbys (screen off): each one returns to the start of Home, so the TV wakes up there. */
+    /**
+     * Counts standbys (screen off, also when the TV switches to another input): each one returns to the start
+     * of Home, and as the home screen Masal comes to the front over other apps, so the TV wakes up there.
+     */
     private var standbys by mutableIntStateOf(0)
     private val screenOff = object : android.content.BroadcastReceiver() {
-        override fun onReceive(context: android.content.Context, intent: Intent) { standbys++ }
+        override fun onReceive(context: android.content.Context, intent: Intent) {
+            standbys++
+            returnHomeOnStandby(this@MainActivity)
+        }
     }
     /** A title (ratingKey, profile) picked on a person page in the player, opened after it closes. */
     private var openAfter by mutableStateOf<Pair<String, String?>?>(null)

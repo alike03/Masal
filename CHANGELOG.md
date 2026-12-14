@@ -6,6 +6,9 @@ The release pipeline publishes each version's section as its GitHub release note
 
 ## [Unreleased]
 
+### Changed
+- As the home screen, Masal comes to the front when the TV goes to standby or switches to another HDMI input, so switching back shows Home instead of the app that was open. Uses the same one-time ADB permission as the restart after a crash.
+
 ## [1.5.3] - 2026-11-27
 
 ### Added
